@@ -4,841 +4,650 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>0xNatgan — AI Engineer</title>
+  <title>Nathan Fitger</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
   <style>
     *,
     *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #F8FAFC;
-      --surface: #F1F5F9;
-      --text: #0F172A;
-      --muted: #64748B;
-      --accent: #1E293B;
-      --accent-2: #e65c00;
-      --accent-light: rgba(230, 92, 0, 0.12);
-      --border: rgba(15, 23, 42, 0.08);
-      --mono: 'JetBrains Mono', monospace;
-      --sans: 'Space Grotesk', sans-serif;
-      --body: 'Inter', sans-serif;
+      --bg: #e6eaee;
+      --paper: #fcfcfa;
+      --surface: #f3f5f7;
+      --text: #17212b;
+      --muted: #4d5b66;
+      --accent: #174a7a;
+      --accent-soft: #e8eff6;
+      --border: #c4ced8;
+      --rule: #9aaab7;
+      --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
     }
 
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-    }
-
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: var(--body);
-      line-height: 1.6;
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
+      padding: 1.5rem;
     }
 
-    /* ─── NAV ─────────────────────────────────────────── */
+    a { color: var(--accent); }
+    a:hover { color: #163a60; }
+
+    /* NAV */
     nav {
-      position: fixed;
+      position: sticky;
       top: 0;
-      left: 0;
-      right: 0;
       z-index: 100;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1.25rem 2.5rem;
-      background: rgba(244, 247, 249, 0.9);
-      backdrop-filter: blur(12px);
+      padding: 1rem 2rem;
+      margin: -1.5rem -1.5rem 1.5rem -1.5rem;
+      background: rgba(252, 252, 250, 0.96);
       border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(6px);
     }
-
     .nav-logo {
-      font-family: var(--mono);
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--text);
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #111a22;
       text-decoration: none;
-      letter-spacing: -0.02em;
+      letter-spacing: 0;
     }
-
-    .nav-logo .prefix {
-      color: var(--accent-2);
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 2rem;
-      align-items: center;
-    }
-
+    nav ul { list-style: none; display: flex; gap: 1.5rem; align-items: center; }
     nav ul a {
       font-family: var(--sans);
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--muted);
+      font-size: 0.92rem;
+      color: #33424d;
       text-decoration: none;
-      transition: color 0.2s;
+      font-weight: 500;
     }
+    nav ul a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
-    nav ul a:hover {
-      color: var(--accent-2);
-    }
-
-    /* ─── HERO ────────────────────────────────────────── */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 8rem 2.5rem 4rem;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .hero-eyebrow {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--accent-2);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      animation: fadeUp 0.6s ease forwards 0.1s;
-    }
-
-    .hero-name {
+    .open-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
       font-family: var(--sans);
-      font-size: clamp(3rem, 8vw, 5.5rem);
-      font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      animation: fadeUp 0.6s ease forwards 0.2s;
+      font-size: 0.82rem;
+      color: #355f3a;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .open-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4a9a57;
+      box-shadow: 0 0 0 3px rgba(74, 154, 87, 0.14);
+      flex-shrink: 0;
+    }
+    .flag-icon {
+      width: 18px;
+      height: 12px;
+      object-fit: cover;
+      border-radius: 2px;
+      border: 1px solid rgba(23,33,43,0.15);
+      vertical-align: -1px;
+      flex-shrink: 0;
     }
 
-    .hero-name .prefix {
-      font-family: var(--mono);
-      font-weight: 400;
-      color: var(--accent-2);
-      font-size: 0.72em;
-      vertical-align: baseline;
+    /* LAYOUT */
+    .page-card {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 8px 28px rgba(23, 33, 43, 0.06);
+      overflow: visible;
+    }
+    .hero, section {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 3.5rem 2.25rem;
+    }
+    .page-card > section {
+      position: relative;
+    }
+    .page-card > section + section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 2.25rem;
+      right: 2.25rem;
+      height: 1px;
+      background: #c8d3dc;
+    }
+    .page-card > section + section .section-label::before {
+      content: "";
+      display: block;
+      width: 42px;
+      height: 3px;
+      background: #174a7a;
+      border-radius: 2px;
+      margin-bottom: 1rem;
+    }
+
+    /* HERO */
+    .hero {
+      padding-top: 3.5rem;
+      padding-bottom: 3rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 220px;
+      gap: 2rem 3rem;
+      align-items: start;
+    }
+    .hero-photo {
+      width: 220px;
+      height: 220px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .hero-eyebrow {
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      color: #31424f;
+      letter-spacing: 0.01em;
+      margin-bottom: 0.55rem;
+      font-weight: 500;
+    }
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4.8vw, 3.4rem);
+      font-weight: 600;
+      line-height: 1.12;
       letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+      color: #101922;
     }
-
     .hero-tagline {
-      font-size: 1.2rem;
-      color: var(--muted);
-      max-width: 540px;
-      line-height: 1.7;
-      margin-bottom: 2.5rem;
-      opacity: 0;
-      animation: fadeUp 0.6s ease forwards 0.35s;
+      font-size: 1.02rem;
+      color: #22303a;
+      max-width: 720px;
+      line-height: 1.85;
+      margin-bottom: 1.35rem;
     }
-
-    .hero-ctas {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      opacity: 0;
-      animation: fadeUp 0.6s ease forwards 0.45s;
-    }
-
+    .hero-tagline p + p { margin-top: 0.9rem; }
+    .hero-ctas { display: flex; gap: 0.75rem 1.25rem; flex-wrap: wrap; align-items: center; }
     .btn {
       font-family: var(--sans);
       font-size: 0.9rem;
       font-weight: 500;
-      padding: 0.7rem 1.6rem;
-      border-radius: 6px;
+      padding: 0.55rem 1rem;
+      border-radius: 2px;
       text-decoration: none;
-      transition: all 0.2s;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
+      border: 1px solid transparent;
     }
-
     .btn-primary {
       background: var(--accent);
       color: #fff;
-      font-weight: 600;
+      border-color: var(--accent);
     }
-
-    .btn-primary:hover {
-      background: var(--accent-2);
-      transform: translateY(-1px);
-    }
-
+    .btn-primary:hover { background: #163a60; color: #fff; }
     .btn-ghost {
-      border: 1.5px solid var(--border);
+      border: 1px solid #9aa8b3;
       color: var(--text);
       background: transparent;
     }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
 
-    .btn-ghost:hover {
-      border-color: var(--accent-2);
-      color: var(--accent-2);
-      transform: translateY(-1px);
-    }
-
-    /* ─── SECTIONS ────────────────────────────────────── */
-    section {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 5rem 2.5rem;
-    }
-
+    /* SECTION HEADINGS */
     .section-label {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      color: var(--accent-2);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 0.6rem;
-    }
-
-    .section-title {
       font-family: var(--sans);
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-size: 0.8rem;
+      color: #3f5263;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
       font-weight: 700;
-      letter-spacing: -0.025em;
-      margin-bottom: 1rem;
     }
-
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 3vw, 2.15rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.85rem;
+      color: #111a22;
+    }
     .section-lead {
-      color: var(--muted);
+      color: #34424d;
       font-size: 1rem;
-      max-width: 520px;
-      margin-bottom: 3rem;
-      line-height: 1.7;
+      max-width: 720px;
+      margin-bottom: 2rem;
+      line-height: 1.8;
     }
 
-    hr.divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    /* ─── ABOUT ───────────────────────────────────────── */
+    /* ABOUT */
     .about-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin-top: 2rem;
+      gap: 1.75rem 2rem;
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
     }
-
-    .about-block {
-      background: var(--surface);
-      border-radius: 10px;
-      padding: 1.5rem;
-    }
-
+    .about-block { background: transparent; padding: 0; border-radius: 0; }
     .about-block h3 {
       font-family: var(--sans);
-      font-size: 0.875rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: #172531;
+    }
+    .about-block p { font-size: 0.96rem; color: #33424d; line-height: 1.75; }
+
+    .skills-container { margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+    .skills-container > h3 {
+      font-family: var(--serif);
+      font-size: 1.2rem;
       font-weight: 600;
-      letter-spacing: 0.02em;
-      margin-bottom: 0.6rem;
+      margin-bottom: 1rem;
+      color: #16212b;
     }
-
-    .about-block p {
-      font-size: 0.9rem;
-      color: var(--text);
-      opacity: 0.9;
-      line-height: 1.7;
+    .skills-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2rem; }
+    .skills-group h4 {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
     }
-
-    .skills-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1.75rem;
-    }
-
+    .skills-list { display: flex; flex-wrap: wrap; gap: 0.3rem 0.5rem; margin-top: 0; }
     .skill-tag {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      padding: 0.3rem 0.75rem;
-      border-radius: 4px;
-      font-weight: 500;
-      transition: all 0.2s ease;
-      cursor: pointer;
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      padding: 0.1rem 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--text);
     }
+    .skill-tag::after { content: "·"; color: #9aa8b3; margin-left: 0.5rem; }
+    .skill-tag:last-child::after { content: ""; margin: 0; }
 
-    .skill-tag-orange {
-      background: rgba(230, 92, 0, 0.08);
-      color: #b34700;
+    /* PROJECTS */
+    .projects-list { display: flex; flex-direction: column; gap: 0; }
+    .projects-list > div {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid #c8d3dc;
     }
-
-    .skill-tag-purple {
-      background: rgba(124, 58, 237, 0.08);
-      color: #7c3aed;
-    }
-
-    .skill-tag-blue {
-      background: rgba(37, 99, 235, 0.08);
-      color: #2563eb;
-    }
-
-    .skill-tag-green {
-      background: rgba(16, 185, 129, 0.08);
-      color: #059669;
-    }
-
-    /* ─── PROJECT CARDS ───────────────────────────────── */
-    .projects-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    /* Wrapper handles both linked and non-linked cards */
-    .project-card,
-    .project-card-nolink {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      transition: box-shadow 0.2s, transform 0.2s;
-    }
-
-    .project-card {
+    .projects-list > div:last-child { border-bottom: none; padding-bottom: 0; }
+    .projects-list > div:first-child { padding-top: 0; }
+    .project-card, .project-card-nolink {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      overflow: visible;
+      transition: none;
+      box-shadow: none;
       text-decoration: none;
       color: inherit;
       display: block;
     }
-
-    .project-card:hover,
-    .project-card-nolink:hover {
-      box-shadow: 0 8px 30px rgba(230, 92, 0, 0.15);
-      transform: translateY(-2px);
-    }
-
-    /* Inner layout: text left, image right */
-    .card-inner {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 0;
-    }
-
-    .card-inner.no-image {
-      grid-template-columns: 1fr;
-    }
-
-    .card-body {
-      padding: 1.75rem 2rem;
-      border-left: 3px solid var(--accent-2);
-      min-width: 0;
-    }
-
-    /* Image panel */
+    .project-card:hover, .project-card-nolink:hover { box-shadow: none; transform: none; }
+    .card-inner { display: grid; grid-template-columns: 1fr 220px; gap: 1.5rem; align-items: start; }
+    .card-inner.no-image { grid-template-columns: 1fr; }
+    .card-body { padding: 0; border-left: none; min-width: 0; }
     .card-image {
       width: 220px;
-      flex-shrink: 0;
-      overflow: hidden;
-      position: relative;
       background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
     }
-
     .card-image img {
       width: 100%;
-      height: 100%;
+      height: auto;
+      max-height: 220px;
       object-fit: cover;
       display: block;
-      transition: transform 0.4s ease;
       cursor: zoom-in;
+      transition: none;
     }
-
-    .project-card:hover .card-image img {
-      transform: scale(1.04);
-    }
-
-    /* Placeholder shown when no image src is set */
-    .card-image-placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      color: var(--border);
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      padding: 1rem;
-      text-align: center;
-    }
-
-    .card-image-placeholder svg {
-      opacity: 0.35;
-    }
-
+    .project-card:hover .card-image img { transform: none; }
     .project-header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: baseline;
       gap: 1rem;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
       flex-wrap: wrap;
     }
-
-    .project-name {
-      font-family: var(--sans);
-      font-size: 1.1rem;
+    .project-name, .project-name h2 {
+      font-family: var(--serif);
+      font-size: 1.3rem;
       font-weight: 600;
       letter-spacing: -0.01em;
+      color: #111a22;
+      margin: 0;
     }
-
-    .project-badges {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-    }
-
+    .project-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     .badge {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      padding: 0.2rem 0.6rem;
-      border-radius: 4px;
-      font-weight: 500;
+      font-family: var(--sans);
+      font-size: 0.74rem;
+      padding: 0.12rem 0.5rem;
+      border-radius: 2px;
+      font-weight: 600;
       white-space: nowrap;
+      border: 1px solid #b9c7d3;
+      background: #f2f5f7;
+      color: #334653;
     }
-
-    .badge-uni {
-      background: rgba(37, 99, 235, 0.08);
-      color: #2563eb;
+    .badge-uni, .badge-internship, .badge-current, .badge-personal, .badge-wip {
+      background: #f7f8f7; color: #4f5f6b; border-color: #cfd7de;
     }
-
-    .badge-internship {
-      background: rgba(230, 92, 0, 0.08);
-      color: #c2410c;
-    }
-
-    .badge-current {
-      background: rgba(230, 92, 0, 0.15);
-      color: #b34700;
-    }
-
-    .badge-personal {
-      background: rgba(16, 185, 129, 0.08);
-      color: #059669;
-    }
-
-    .badge-wip {
-      background: rgba(124, 58, 237, 0.08);
-      color: #7c3aed;
-    }
-
+    .badge-current { color: var(--accent); border-color: #bfd0df; background: #f3f7fa; }
     .project-desc {
-      font-size: 0.92rem;
-      color: var(--text);
-      opacity: 0.85;
-      line-height: 1.7;
-      margin-bottom: 1rem;
+      font-size: 0.96rem;
+      color: #33424d;
+      line-height: 1.8;
+      margin-bottom: 0.75rem;
+      max-width: 760px;
     }
-
-    .project-tech {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
+    .project-tech { display: flex; flex-wrap: wrap; gap: 0.25rem 0.6rem; }
     .tech-chip {
       font-family: var(--mono);
-      font-size: 0.7rem;
-      color: var(--muted);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 0.2rem 0.55rem;
-      border-radius: 4px;
-      transition: all 0.2s ease;
-      cursor: pointer;
+      font-size: 0.74rem;
+      color: #5f6c76;
+      background: transparent;
+      border: none;
+      padding: 0;
+      border-radius: 0;
     }
-
-    .tech-chip:hover {
-      color: var(--accent-2);
-      border-color: var(--accent-2);
-      background: var(--accent-light);
-    }
-
-    .skill-tag:hover {
-      transform: translateY(-1px);
-      filter: brightness(0.95);
-    }
-
+    .tech-chip::before { content: "["; color: #98a6b1; }
+    .tech-chip::after { content: "]"; color: #98a6b1; }
+    .tech-chip:hover { color: var(--accent); border-color: transparent; background: transparent; }
     .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      font-size: 0.8rem;
+      display: inline-block;
+      font-size: 0.88rem;
       font-family: var(--sans);
       font-weight: 500;
       color: var(--accent);
-      margin-top: 1rem;
-      text-decoration: none;
-    }
-
-    .project-link:hover {
+      margin-top: 0.75rem;
       text-decoration: underline;
+      text-underline-offset: 3px;
     }
-
-    /* ─── CONTACT ─────────────────────────────────────── */
-    .contact-box {
-      background: var(--surface);
-      border-radius: 14px;
-      padding: 3rem;
-      text-align: center;
-    }
-
-    .contact-box h2 {
+    .project-link a { color: var(--accent); }
+    .project-subsection { margin-bottom: 1.25rem; }
+    .project-subsection:last-child { margin-bottom: 0; }
+    .project-subsection h3 {
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
       font-family: var(--sans);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* CONTACT */
+    .contact-box {
+      background: transparent;
+      border-radius: 0;
+      padding: 0;
+      text-align: left;
+      border-top: none;
+    }
+    .contact-box h2 {
+      font-family: var(--serif);
       font-size: 1.8rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      margin-bottom: 0.75rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+      color: #16212b;
     }
+    .contact-box p { color: #33424d; margin-bottom: 1.25rem; font-size: 0.98rem; line-height: 1.8; max-width: 680px; }
+    .contact-links { display: flex; justify-content: flex-start; gap: 0.75rem 1.25rem; flex-wrap: wrap; }
 
-    .contact-box p {
-      color: var(--muted);
-      margin-bottom: 2rem;
-      font-size: 0.95rem;
-      line-height: 1.7;
-    }
-
-    .contact-links {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    /* ─── FOOTER ──────────────────────────────────────── */
+    /* FOOTER */
     footer {
-      text-align: center;
-      padding: 2.5rem;
-      font-family: var(--mono);
-      font-size: 0.75rem;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.75rem 2rem 2.5rem;
+      font-family: var(--sans);
+      font-size: 0.84rem;
       color: var(--muted);
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--rule);
     }
+    .footer-meta { margin-top: 0.25rem; color: #7a868f; }
 
-    /* ─── REVEAL ──────────────────────────────────────── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* ─── IMAGE MODAL ─────────────────────────────────── */
+    /* IMAGE MODAL */
     .image-modal {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(4px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-      padding: 2rem;
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(20, 24, 28, 0.86);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 9999; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease; padding: 2rem;
     }
-
-    .image-modal.show {
-      opacity: 1;
-      pointer-events: auto;
-      cursor: zoom-out;
-    }
-
+    .image-modal.show { opacity: 1; pointer-events: auto; cursor: zoom-out; }
     .image-modal img {
-      max-width: 100%;
-      max-height: 100%;
-      border-radius: 8px;
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
-      object-fit: contain;
-      transform: scale(0.95);
-      transition: transform 0.3s ease;
+      max-width: 100%; max-height: 100%;
+      border-radius: 2px; object-fit: contain;
     }
 
-    .image-modal.show img {
-      transform: scale(1);
+    /* RESPONSIVE */
+    @media (max-width: 720px) {
+      body { padding: 0.75rem; }
+      nav { padding: 0.9rem 1rem; margin: -0.75rem -0.75rem 1rem -0.75rem; }
+      nav ul { gap: 0.85rem; flex-wrap: wrap; justify-content: flex-end; }
+      .hero, section { padding-left: 1.1rem; padding-right: 1.1rem; }
+      .hero { grid-template-columns: 1fr; padding-top: 2rem; gap: 1.25rem; }
+      .hero-photo { width: 160px; height: 160px; margin-top: 0.25rem; }
+      .page-card > section + section::before { left: 1.1rem; right: 1.1rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+      .skills-groups { grid-template-columns: 1fr; }
+      .card-inner { grid-template-columns: 1fr !important; }
+      .card-image { width: 100%; max-width: 360px; order: -1; }
+      .contact-links { flex-direction: column; align-items: flex-start; }
     }
-
-    /* ─── RESPONSIVE ──────────────────────────────────── */
-    @media (max-width: 680px) {
-      nav {
-        padding: 1rem 1.25rem;
-      }
-
-      nav ul {
-        gap: 1.25rem;
-      }
-
-      .hero,
-      section {
-        padding-left: 1.25rem;
-        padding-right: 1.25rem;
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .contact-box {
-        padding: 2rem 1.25rem;
-      }
-
-      .card-inner {
-        grid-template-columns: 1fr !important;
-      }
-
-      .card-image {
-        width: 100%;
-        height: 180px;
-        order: -1;
-        /* image on top on mobile */
-        border-radius: 0;
-      }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-
-      .hero-eyebrow,
-      .hero-name,
-      .hero-tagline,
-      .hero-ctas {
-        animation: none;
-        opacity: 1;
-      }
-
-      .reveal {
-        transition: none;
-      }
-
-      .card-image img {
-        transition: none;
-      }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- NAV -->
   <nav>
-    <a href="#" class="nav-logo"><span class="prefix">0x</span>Natgan</a>
+    <a href="index.html" class="nav-logo">Nathan Fitger</a>
     <ul>
+      <li><span class="open-badge"><span class="dot" aria-hidden="true"></span>Open to work</span></li>
       <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="resume.html">Resume</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a href="resume.html" class="btn btn-ghost" style="padding:0.45rem 1rem;font-size:0.82rem;">Resume</a></li>
     </ul>
   </nav>
 
+  <main class="page-card">
+
   <!-- HERO -->
-  <div class="hero">
-    <img src="ressources/photo_cv.jpg" alt="Nathan Fitger"
-      style="width: 128px; height: 128px; border-radius: 50%; object-fit: cover; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.6s ease forwards;">
-    <p class="hero-eyebrow">Junior AI Engineer</p>
-    <h1 class="hero-name">Hi, I'm Nathan <span
-        style="font-size: 0.45em; color: var(--muted); font-weight: 400; vertical-align: middle; white-space: nowrap;">—
-        <span class="prefix">0x</span>Natgan</span></h1>
-    <p class="hero-tagline">
-      Building AI models, intelligent pipelines, agentic systems, and the occasional
-      hardware mod. Currently at Beepfake (Inria) exploring data and model poisoning
-      to prevent the generation of deepfakes and other AI impersonnification.
-      Available for full-time roles or PhD from November 2026.
-    </p>
-    <div class="hero-ctas">
-      <a href="#projects" class="btn btn-primary">View Projects</a>
-      <a href="resume.html" class="btn btn-ghost">View Resume</a>
-      <a href="https://github.com/0xNatgan" target="_blank" class="btn btn-ghost">
-        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
-          <path
-            d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
-        </svg>
-        GitHub
-      </a>
-    </div>
-  </div>
-
-  <hr class="divider" />
-
-  <!-- ABOUT -->
-  <section id="about">
-    <p class="section-label reveal">About</p>
-    <h2 class="section-title reveal">Who I am</h2>
-    <p class="section-lead reveal">
-      A junior AI engineer with a taste for systems that sit at the boundary of
-      research and production — from multi-agent pipelines to model evaluation infrastructure.
-    </p>
-
-    <div class="about-grid">
-      <div class="about-block reveal">
-        <h3>Currently</h3>
-        <p>Interning at an AI lab, building evaluation pipelines for audio and image models, and contributing to new
-          model development grounded in recent research.</p>
+  <section class="hero" id="home">
+    <div>
+      <p class="hero-eyebrow">Junior AI Engineer · Bordeaux / Paris</p>
+      <p class="open-badge" style="margin-bottom:1rem;"><span class="dot" aria-hidden="true"></span>Open to work — available now</p>
+      <h1 class="hero-name">Nathan Fitger</h1>
+      <div class="hero-tagline">
+        <p>
+          I am a junior AI engineer with a Master's degree in Artificial Intelligence from the University of Bordeaux.
+          My work focuses on AI systems at the boundary between research and production, including model evaluation,
+          LLM tooling, and applied machine learning.
+        </p>
+        <p>
+          I recently completed an AI internship at Beepfake (Inria Startup Studio), where I built evaluation
+          infrastructure for audio, image, and video models and contributed to research-driven work on media protection
+          against deepfakes and AI-based impersonation. I am available now for full-time roles or a PhD.
+        </p>
       </div>
-      <div class="about-block reveal">
-        <h3>Background</h3>
-        <p>Computer science student with a focus on AI. I enjoy working across the stack — Python pipelines, LLM
-          tooling, and occasionally tearing apart hardware.</p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-primary">Projects</a>
+        <a href="resume.html" class="btn btn-ghost">Resume</a>
+        <a href="CV_Nathan_Fitger_en.pdf" download class="btn btn-ghost">CV <img class="flag-icon" src="ressources/royaume-uni.png" alt="English" title="English" /></a>
+        <a href="CV_Nathan_Fitger_fr.pdf" download class="btn btn-ghost">CV <img class="flag-icon" src="ressources/drapeau.png" alt="Français" title="Français" /></a>
+        <a href="#contact" class="btn btn-ghost">Contact</a>
       </div>
     </div>
-
-    <div class="skills-container reveal"
-      style="margin-top: 2.5rem; border-top: 1px solid var(--border); padding-top: 2rem;">
-      <h3 style="font-family: var(--sans); font-size: 1.1rem; font-weight: 600; margin-bottom: 1.25rem;">Competences &
-        Technologies</h3>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem;">
-        <div>
-          <h4
-            style="font-family: var(--mono); font-size: 0.75rem; color: var(--accent); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;">
-            AI & Deep Learning</h4>
-          <div class="skills-list" style="margin-top: 0; display: flex; flex-wrap: wrap; gap: 0.5rem;">
-            <span class="skill-tag skill-tag-orange">PyTorch</span>
-            <span class="skill-tag skill-tag-orange">Deep Learning</span>
-            <span class="skill-tag skill-tag-orange">NLP</span>
-            <span class="skill-tag skill-tag-orange">Audio / Vision Models</span>
-            <span class="skill-tag skill-tag-orange">MoE (Mixture of Experts)</span>
-            <span class="skill-tag skill-tag-orange">GNNs & CVAEs</span>
-            <span class="skill-tag skill-tag-orange">Reinforcement Learning</span>
-            <span class="skill-tag skill-tag-orange">Time Series</span>
-          </div>
-        </div>
-        <div>
-          <h4
-            style="font-family: var(--mono); font-size: 0.75rem; color: var(--accent); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;">
-            Agentic & LLM Systems</h4>
-          <div class="skills-list" style="margin-top: 0; display: flex; flex-wrap: wrap; gap: 0.5rem;">
-            <span class="skill-tag skill-tag-purple">LLMs (Ollama)</span>
-            <span class="skill-tag skill-tag-purple">Multi-Agent Systems</span>
-            <span class="skill-tag skill-tag-purple">MCP (Model Context Protocol)</span>
-            <span class="skill-tag skill-tag-purple">RAG</span>
-            <span class="skill-tag skill-tag-purple">LSP Integration</span>
-            <span class="skill-tag skill-tag-purple">R&D</span>
-          </div>
-        </div>
-        <div>
-          <h4
-            style="font-family: var(--mono); font-size: 0.75rem; color: var(--accent); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;">
-            Software & Devops</h4>
-          <div class="skills-list" style="margin-top: 0; display: flex; flex-wrap: wrap; gap: 0.5rem;">
-            <span class="skill-tag skill-tag-blue">Python</span>
-            <span class="skill-tag skill-tag-blue">Docker</span>
-            <span class="skill-tag skill-tag-blue">Neo4j & Graph DBs</span>
-            <span class="skill-tag skill-tag-blue">CLI Tooling</span>
-            <span class="skill-tag skill-tag-blue">Evaluation Pipelines</span>
-            <span class="skill-tag skill-tag-blue">HPC (Slurm)</span>
-          </div>
-        </div>
-        <div>
-          <h4
-            style="font-family: var(--mono); font-size: 0.75rem; color: var(--accent); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;">
-            Specialized & Hardware</h4>
-          <div class="skills-list" style="margin-top: 0; display: flex; flex-wrap: wrap; gap: 0.5rem;">
-            <span class="skill-tag skill-tag-green">Bioinformatics</span>
-            <span class="skill-tag skill-tag-green">Hardware Modification</span>
-            <span class="skill-tag skill-tag-green">Embedded Systems</span>
-          </div>
-        </div>
-      </div>
+    <div>
+      <img class="hero-photo" src="ressources/photo_cv.jpg" alt="Portrait of Nathan Fitger" />
     </div>
   </section>
 
-  <hr class="divider" />
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">About</p>
+    <h2 class="section-title">Profile</h2>
+    <p class="section-lead">
+      My interests include robust AI systems, evaluation of generative models, LLM tooling, graph-based methods, and
+      practical research engineering. I enjoy working across the stack, from Python pipelines and experiments to
+      prototypes that make models easier to inspect, evaluate, and use.
+    </p>
+
+    <div class="about-grid">
+      <div class="about-block">
+        <h3>Recent experience</h3>
+        <p>AI Intern, Beepfake (Inria Startup Studio), Bordeaux (2026).<br />
+          Built evaluation pipelines and contributed to research-driven model development for audio, image, and video media protection.</p>
+      </div>
+      <div class="about-block">
+        <h3>Education</h3>
+        <p>Master's Degree in Artificial Intelligence, University of Bordeaux (2024–2026).<br />
+          Bachelor's Degree in Computer Science, University of Bordeaux.</p>
+      </div>
+      <div class="about-block">
+        <h3>Research / technical interests</h3>
+        <p>Model evaluation, LLM tooling, graph-based representations, and applied deep learning.</p>
+      </div>
+      <div class="about-block">
+        <h3>Links</h3>
+        <p><a href="https://github.com/0xNatgan" target="_blank">GitHub</a> · <a href="https://www.linkedin.com/in/nfitger" target="_blank">LinkedIn</a> · <a href="mailto:nath.fitger@gmail.com">nath.fitger@gmail.com</a></p>
+      </div>
+    </div>
+
+    <div class="skills-container">
+      <h3>Competences and technologies</h3>
+      <div class="skills-groups">
+        <div class="skills-group">
+          <h4>AI and machine learning</h4>
+          <div class="skills-list">
+            <span class="skill-tag">PyTorch</span>
+            <span class="skill-tag">Deep learning</span>
+            <span class="skill-tag">NLP</span>
+            <span class="skill-tag">Audio and vision models</span>
+            <span class="skill-tag">Mixture of Experts</span>
+            <span class="skill-tag">GNNs and CVAEs</span>
+            <span class="skill-tag">Reinforcement learning</span>
+            <span class="skill-tag">Time series</span>
+          </div>
+        </div>
+        <div class="skills-group">
+          <h4>LLM and agentic systems</h4>
+          <div class="skills-list">
+            <span class="skill-tag">LLMs / Ollama</span>
+            <span class="skill-tag">Multi-agent systems</span>
+            <span class="skill-tag">MCP</span>
+            <span class="skill-tag">RAG</span>
+            <span class="skill-tag">LSP integration</span>
+            <span class="skill-tag">Research and prototyping</span>
+          </div>
+        </div>
+        <div class="skills-group">
+          <h4>Software and infrastructure</h4>
+          <div class="skills-list">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">Neo4j / graph databases</span>
+            <span class="skill-tag">CLI tooling</span>
+            <span class="skill-tag">Evaluation pipelines</span>
+            <span class="skill-tag">HPC / Slurm</span>
+          </div>
+        </div>
+        <div class="skills-group">
+          <h4>Additional areas</h4>
+          <div class="skills-list">
+            <span class="skill-tag">Bioinformatics</span>
+            <span class="skill-tag">Hardware modification</span>
+            <span class="skill-tag">Embedded systems</span>
+          </div>
+        </div>
+      </div>
+  </section>
 
   <!-- PROJECTS -->
   <section id="projects">
-    <p class="section-label reveal">Work</p>
-    <h2 class="section-title reveal">Projects</h2>
-    <p class="section-lead reveal">A mix of university research, internship work, and personal builds.</p>
+    <p class="section-label">Projects</p>
+    <h2 class="section-title">Selected work</h2>
+    <p class="section-lead">Selected internship, research, and personal projects. Details and code are linked where available.</p>
 
     <div class="projects-list">
 
-      <!-- ③ Beepfake Internship — no image, no link -->
-      <div class="reveal">
+      <!-- ③ Beepfake Internship -->
+      <div>
         <div class="project-card-nolink">
-          <div class="card-inner no-image">
+          <div class="card-inner">
             <div class="card-body">
               <div class="project-header">
-                <span class="project-name">
-                  <h2>Beepfake Internship</h2>
-                </span>
+                <div class="project-name"><h2>Beepfake Internship</h2></div>
                 <div class="project-badges">
-                  <span class="badge badge-current">Current Internship</span>
+                  <span class="badge badge-internship">Internship</span>
                 </div>
               </div>
               <p class="project-desc">
-                Designed and built evaluation infrastructure covering voice cloning, image, and video models. Built
-                testing harnesses to benchmark over 25 distinct models, running cross-model comparisons and
-                contributing to new model development grounded in recent research.
+                Engineered benchmark pipelines and deep-learning models on HPC clusters (SLURM/OAR) for media poisoning
+                that prevents deepfake generation while keeping the content readable for humans. Processed 100+ GB of
+                multilingual audio across 30+ heterogeneous datasets, built evaluation harnesses for voice, image, and
+                video models, and contributed to research-informed model development.
               </p>
               <div class="project-tech">
                 <span class="tech-chip">Python</span>
+                <span class="tech-chip">HPC (SLURM/OAR)</span>
                 <span class="tech-chip">Audio Models</span>
                 <span class="tech-chip">Vision Models</span>
                 <span class="tech-chip">Evaluation</span>
                 <span class="tech-chip">Research</span>
               </div>
+              <p class="project-desc" style="margin-top:0.75rem; margin-bottom:0; font-size:0.88rem;"><span style="color:#5f6c76;">Figure:</span> internship report schematics (models and pipeline).</p>
+            </div>
+            <div class="card-image">
+              <img src="ressources/beepfake_research.png" alt="Beepfake internship report schematics showing models and pipeline architecture" />
             </div>
           </div>
         </div>
       </div>
 
-
       <!-- ① Multi-Expert Peptide Pipeline — no image yet -->
-      <div class="reveal">
+      <div>
         <a href="https://github.com/Roirtur/multi-expert-peptide-pipeline" target="_blank" class="project-card">
           <div class="card-inner no-image">
             <div class="card-body">
               <div class="project-header">
-                <span class="project-name">
-                  <h2>Multi-Expert Peptide Pipeline</h2>
-                </span>
+                <div class="project-name"><h2>Multi-Expert Peptide Pipeline</h2></div>
                 <div class="project-badges">
                   <span class="badge badge-uni">University</span>
                   <span class="badge badge-personal">Group Project</span>
                 </div>
               </div>
               <p class="project-desc">
-                A proof-of-concept multi-agent system for in silico peptide design.
-                An orchestrator coordinates three specialist agents, a Generator(CVAE), a Chemist,
-                and a Biologist — running iterative propose-filter-score loops to surface top
-                molecular candidates. Benchmarked against multiple baselines, with a Streamlit UI
-                for interactive exploration.
+                Proof-of-concept multi-agent system for in silico peptide design. An orchestrator coordinates three
+                specialist components (Generator/CVAE, Chemist, and Biologist) in iterative propose-filter-score loops.
+                The project includes baseline comparisons and a Streamlit interface for interactive exploration.
               </p>
               <div class="project-tech">
                 <span class="tech-chip">Python</span>
@@ -846,34 +655,29 @@
                 <span class="tech-chip">CVAE</span>
                 <span class="tech-chip">Bioinformatics</span>
               </div>
-              <span class="project-link">View on GitHub →</span>
+              <span class="project-link">View on GitHub</span>
             </div>
           </div>
         </a>
       </div>
 
       <!-- ② DocGen LLM — no image yet -->
-      <div class="reveal">
+      <div>
         <a href="https://github.com/0xNatgan/DocGen_LLM" target="_blank" class="project-card">
           <div class="card-inner no-image">
             <div class="card-body">
               <div class="project-header">
-                <span class="project-name">
-                  <h2>DocGen LLM</h2>
-                </span>
+                <div class="project-name"><h2>DocGen LLM</h2></div>
                 <div class="project-badges">
                   <span class="badge badge-internship">Internship</span>
                   <span class="badge badge-wip">Maintaining</span>
                 </div>
               </div>
               <p class="project-desc">
-                A CLI tool that auto-generates high-quality documentation for any codebase.
-                Uses Language Server Protocol servers for precise symbol and structure extraction,
-                then passes that context to an LLM to produce summaries, docstrings, and Markdown docs.
-                Language-agnostic by design — if an LSP exists for it, DocGen can document it.
-                A Tcl LSP is available at this link: <span
-                  onclick="event.preventDefault(); window.open('https://github.com/0xNatgan/tcl-lsp', '_blank')"
-                  style="color: var(--accent); text-decoration: underline; cursor: pointer;">github.com/0xNatgan/tcl-lsp</span>
+                CLI tool for generating documentation for existing codebases. It uses Language Server Protocol servers
+                to extract symbol and structure information, then provides that context to an LLM to produce summaries,
+                docstrings, and Markdown documentation. The design is language-agnostic: if an LSP exists, DocGen can
+                target that language. Related work: <a href="https://github.com/0xNatgan/tcl-lsp" target="_blank" onclick="event.stopPropagation();">tcl-lsp</a>.
               </p>
               <div class="project-tech">
                 <span class="tech-chip">Python</span>
@@ -883,27 +687,25 @@
                 <span class="tech-chip">CLI</span>
                 <span class="tech-chip">Ollama</span>
               </div>
-              <span class="project-link">View on GitHub →</span>
+              <span class="project-link">View on GitHub</span>
             </div>
           </div>
         </a>
       </div>
 
       <!-- ⑤ TE AI CUP -->
-      <div class="reveal">
+      <div>
         <div class="project-card-nolink">
           <div class="card-inner no-image">
             <div class="card-body">
               <div class="project-header">
-                <span class="project-name">
-                  <h2>TE AI CUP — Time Series Anomaly Detection</h2>
-                </span>
+                <div class="project-name"><h2>TE AI CUP — Time Series Anomaly Detection</h2></div>
                 <div class="project-badges">
                   <span class="badge badge-personal">Competition</span>
                 </div>
               </div>
               <p class="project-desc">
-                Plating anomaly detection in a production chain using time series AI models.
+                Competition project on anomaly detection in an industrial plating production line using time-series models.
               </p>
               <div class="project-tech">
                 <span class="tech-chip">Time Series</span>
@@ -916,7 +718,7 @@
       </div>
 
       <!-- ④ Wii mod — HAS an image slot ready -->
-      <div class="reveal">
+      <div>
         <div class="project-card-nolink">
           <!--
             To add your photo: replace the <div class="card-image-placeholder">
@@ -927,17 +729,15 @@
           <div class="card-inner">
             <div class="card-body">
               <div class="project-header">
-                <span class="project-name">
-                  <h2>USB-C Wii + Watercooling</h2>
-                </span>
+                <div class="project-name"><h2>USB-C Wii + Watercooling</h2></div>
                 <div class="project-badges">
                   <span class="badge badge-personal">Personal</span>
                 </div>
               </div>
               <p class="project-desc">
-                Modded a Nintendo Wii to run entirely on USB-C power and added a custom
-                watercooling loop. The original Wii was too boring so I pimped it a little bit.
-                See more details and photos in the GitHub repo linked below (coming soon).
+                Modified a Nintendo Wii to run on USB-C power and added a custom watercooling loop. This was a personal
+                electronics project combining power delivery, thermal management, and hardware modification. Additional
+                documentation and photos will be published in a dedicated repository.
               </p>
               <div class="project-tech">
                 <span class="tech-chip">Hardware</span>
@@ -955,22 +755,19 @@
       </div>
 
       <!-- ⑥ ApiDays Hackathon -->
-      <div class="reveal">
+      <div>
         <div class="project-card-nolink">
           <div class="card-inner no-image">
             <div class="card-body">
               <div class="project-header">
-                <span class="project-name">
-                  <h2>ApiDays 2025 · Hackathon</h2>
-                </span>
+                <div class="project-name"><h2>ApiDays 2025 Hackathon</h2></div>
                 <div class="project-badges">
                   <span class="badge badge-personal">Hackathon</span>
                 </div>
               </div>
               <p class="project-desc">
-                Built an MCP layer on a Neo4j graph database, using symbol/dependency data extracted from DocGen_LLM as
-                the source graph. Thus allowing an LLM agent to interactively query and visually map code dependency
-                architectures in real-time.
+                Built an MCP layer over a Neo4j graph database using symbol and dependency data extracted by DocGen_LLM.
+                The prototype allowed an LLM agent to query and explore code dependency structures interactively.
               </p>
               <div class="project-tech">
                 <span class="tech-chip">MCP</span>
@@ -983,24 +780,22 @@
       </div>
 
       <!-- ⑦ University projects -->
-      <div class="reveal">
+      <div>
         <div class="project-card-nolink">
           <div class="card-inner no-image">
             <div class="card-body">
               <div class="project-header">
-                <span class="project-name">
-                  <h2>University projects</h2>
-                </span>
+                <div class="project-name"><h2>University Projects</h2></div>
                 <div class="project-badges">
                   <span class="badge badge-uni">University</span>
                 </div>
               </div>
 
-              <div style="margin-bottom: 1.5rem;">
-                <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">MoE from scratch</h3>
-                <p class="project-desc" style="margin-bottom: 0.75rem;">
-                  From-scratch implementation, training, and analysis of a Mixture of Experts model,
-                  studying expert specialization and routing behaviour across FashionMnist and CamemBERT french LLM.
+              <div class="project-subsection">
+                <h3>Mixture of Experts (from scratch)</h3>
+                <p class="project-desc">
+                  Implemented, trained, and analyzed a Mixture of Experts model from scratch, studying expert
+                  specialization and routing behavior on Fashion-MNIST and CamemBERT.
                 </p>
                 <div class="project-tech">
                   <span class="tech-chip">PyTorch</span>
@@ -1009,12 +804,11 @@
                 </div>
               </div>
 
-              <div>
-                <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">Quoridor RL Agent</h3>
-                <p class="project-desc" style="margin-bottom: 0.75rem;">
-                  Reinforcement learning agent using MCTS, tabular Q-Learning and a Graph Neural Network to beat users
-                  at
-                  Quoridor game.
+              <div class="project-subsection">
+                <h3>Quoridor RL Agent</h3>
+                <p class="project-desc">
+                  Developed a reinforcement learning agent for Quoridor using MCTS, tabular Q-learning, and a graph
+                  neural network.
                 </p>
                 <div class="project-tech">
                   <span class="tech-chip">Python</span>
@@ -1027,44 +821,30 @@
         </div>
       </div>
     </div>
-    </div>
   </section>
-
-  <hr class="divider" />
 
   <!-- CONTACT -->
   <section id="contact">
-    <div class="contact-box reveal">
-      <h2>Let's build something.</h2>
-      <p>Open to internships, collaborations, and interesting problems.<br />Reach out — I read everything.</p>
+    <p class="section-label">Contact</p>
+    <div class="contact-box">
+      <h2>Contact</h2>
+      <p>Open to full-time roles, research collaborations, and PhD opportunities. Available now; the best way to reach me is by email.</p>
       <div class="contact-links">
-        <a href="resume.html" class="btn btn-ghost">View Resume</a>
-        <a href="CV_en_Nathan_Fitger.pdf" download class="btn btn-ghost">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          View resume in PDF
-        </a>
-        <a href="https://github.com/0xNatgan" target="_blank" class="btn btn-primary">
-          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
-            <path
-              d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
-          </svg>
-          GitHub
-        </a>
-        <a href="mailto:nath.fitger@gmail.com" class="btn btn-ghost">Email me</a>
+        <a href="mailto:nath.fitger@gmail.com" class="btn btn-primary">Email</a>
+        <a href="CV_Nathan_Fitger_en.pdf" download class="btn btn-ghost">CV (English) <img class="flag-icon" src="ressources/royaume-uni.png" alt="English" title="English" /></a>
+        <a href="CV_Nathan_Fitger_fr.pdf" download class="btn btn-ghost">CV (Français) <img class="flag-icon" src="ressources/drapeau.png" alt="Français" title="Français" /></a>
+        <a href="https://github.com/0xNatgan" target="_blank" class="btn btn-ghost">GitHub</a>
         <a href="https://www.linkedin.com/in/nfitger" target="_blank" class="btn btn-ghost">LinkedIn</a>
       </div>
     </div>
   </section>
 
   <footer>
-    <span><span style="color:var(--accent)">0x</span>Natgan</span> · Built with HTML &amp; CSS · 2026
-    <div style="margin-top: 0.6rem; font-size: 0.85em; opacity: 0.6;">Last updated: June 2026</div>
+    <div>Nathan Fitger · 2026</div>
+    <div class="footer-meta">Last updated: December 2026</div>
   </footer>
+
+  </main>
 
   <!-- IMAGE MODAL -->
   <div id="image-modal" class="image-modal" onclick="this.classList.remove('show')">
@@ -1072,18 +852,6 @@
   </div>
 
   <script>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          observer.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // Image Modal Logic
     document.querySelectorAll('.card-image img').forEach(img => {
       img.addEventListener('click', (e) => {
         e.preventDefault();

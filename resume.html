@@ -4,473 +4,160 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Resume — 0xNatgan</title>
+  <title>Resume — Nathan Fitger</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
   <style>
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg: #F8FAFC;
-      --surface: #F1F5F9;
-      --text: #0F172A;
-      --muted: #64748B;
-      --accent: #1E293B;
-      --accent-2: #e65c00;
-      --accent-warm: #c2410c;
-      --accent-warm-muted: #b45309;
-      --accent-light: rgba(230, 92, 0, 0.12);
-      --border: rgba(15, 23, 42, 0.08);
-      --mono: 'JetBrains Mono', monospace;
-      --sans: 'Space Grotesk', sans-serif;
-      --body: 'Inter', sans-serif;
+      --bg: #e6eaee;
+      --paper: #fcfcfa;
+      --surface: #f3f5f7;
+      --text: #17212b;
+      --muted: #4d5b66;
+      --accent: #174a7a;
+      --border: #c4ced8;
+      --rule: #9aaab7;
+      --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
     }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; padding: 1.5rem; }
+    a { color: var(--accent); }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--body);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ─── NAV ─── */
     nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2rem; margin: -1.5rem -1.5rem 1.5rem -1.5rem;
+      background: rgba(252,252,250,0.96); border-bottom: 1px solid var(--border); backdrop-filter: blur(6px);
+    }
+    .nav-logo { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: #111a22; text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 1.25rem; align-items: center; }
+    nav ul a { font-family: var(--sans); font-size: 0.92rem; color: #3f4d59; text-decoration: none; font-weight: 500; }
+    nav ul a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+    .open-badge {
+      display: inline-flex;
       align-items: center;
-      padding: 1.25rem 2.5rem;
-      background: rgba(244, 247, 249, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-logo {
-      font-family: var(--mono);
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .nav-logo .prefix {
-      color: var(--accent-2);
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 2rem;
-      align-items: center;
-    }
-
-    nav ul a {
+      gap: 0.45rem;
       font-family: var(--sans);
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
+      font-size: 0.82rem;
+      color: #355f3a;
+      font-weight: 600;
+      white-space: nowrap;
     }
-
-    nav ul a:hover {
-      color: var(--accent-2);
+    .open-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4a9a57;
+      box-shadow: 0 0 0 3px rgba(74, 154, 87, 0.14);
+      flex-shrink: 0;
+    }
+    .flag-icon {
+      width: 18px;
+      height: 12px;
+      object-fit: cover;
+      border-radius: 2px;
+      border: 1px solid rgba(23,33,43,0.15);
+      vertical-align: -1px;
+      flex-shrink: 0;
     }
 
     .btn {
-      font-family: var(--sans);
-      font-size: 0.85rem;
-      font-weight: 500;
-      padding: 0.55rem 1.2rem;
-      border-radius: 6px;
-      text-decoration: none;
-      transition: all 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
+      font-family: var(--sans); font-size: 0.88rem; font-weight: 500; padding: 0.5rem 0.9rem;
+      border-radius: 2px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      border: 1px solid transparent; transition: background-color 0.15s, color 0.15s, border-color 0.15s;
     }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { background: #163a60; color: #fff; }
+    .btn-ghost { border: 1px solid #9aa8b3; color: var(--text); background: transparent; }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-2);
-      transform: translateY(-1px);
-    }
-
-    .btn-ghost {
-      border: 1.5px solid var(--border);
-      color: var(--text);
-      background: transparent;
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--accent-2);
-      color: var(--accent-2);
-      transform: translateY(-1px);
-    }
-
-    /* ─── LAYOUT ─── */
-    .page {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 7rem 2.5rem 5rem;
-    }
-
-    /* ─── HEADER ─── */
+    .page { max-width: 980px; margin: 0 auto; padding: 2rem 2rem 2.5rem; background: var(--paper); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 28px rgba(23,33,43,0.06); }
     .resume-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 2rem;
-      margin-bottom: 3rem;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem;
+      margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--rule); flex-wrap: wrap;
     }
-
     .resume-header-left h1 {
-      font-family: var(--sans);
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      margin-bottom: 0.4rem;
+      font-family: var(--serif); font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 600;
+      letter-spacing: -0.01em; line-height: 1.15; margin-bottom: 0.35rem; color: #16212b;
     }
+    .resume-title { font-size: 1rem; font-weight: 500; color: var(--muted); margin-bottom: 0.9rem; }
+    .resume-summary { font-size: 0.96rem; color: var(--muted); max-width: 620px; line-height: 1.75; }
+    .resume-header-right { display: flex; flex-direction: column; gap: 0.45rem; min-width: 240px; }
+    .contact-item { display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.86rem; color: var(--muted); }
+    .contact-item svg { flex-shrink: 0; color: var(--accent); margin-top: 0.15rem; }
+    .contact-item a { color: var(--muted); text-decoration: none; }
+    .contact-item a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
-    .resume-header-left h1 .prefix {
-      font-family: var(--mono);
-      font-weight: 400;
-      color: var(--accent-warm);
-      font-size: 0.65em;
-    }
-
-    .resume-title {
-      font-family: var(--sans);
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--muted);
-      margin-bottom: 1rem;
-    }
-
-    .resume-summary {
-      font-size: 0.92rem;
-      color: var(--muted);
-      max-width: 480px;
-      line-height: 1.7;
-    }
-
-    .resume-header-right {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      min-width: 200px;
-    }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-family: var(--body);
-    }
-
-    .contact-item svg {
-      flex-shrink: 0;
-      color: var(--accent-warm);
-    }
-
-    .contact-item a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-
-    .contact-item a:hover {
-      color: var(--accent-warm);
-    }
-
-    /* ─── RESUME BODY ─── */
-    .resume-body {
-      display: grid;
-      grid-template-columns: 1fr 260px;
-      gap: 3rem;
-      align-items: start;
-    }
-
-    /* ─── SECTIONS ─── */
-    .resume-section {
-      margin-bottom: 2.5rem;
-    }
-
+    .resume-body { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 2.5rem; align-items: start; }
+    .resume-section { margin-bottom: 2rem; }
     .resume-section-title {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--accent-warm);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border);
+      font-family: var(--sans); font-size: 0.8rem; color: var(--muted); letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 1rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--rule);
+      font-weight: 600;
     }
-
     .resume-subsection-title {
-      font-family: var(--sans);
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent-warm-muted);
-      margin: 1.75rem 0 1rem 0;
+      font-family: var(--sans); font-size: 0.88rem; font-weight: 600; color: #33424d;
+      margin: 1.25rem 0 0.75rem 0;
     }
+    .resume-subsection-title:first-of-type { margin-top: 0; }
 
-    .resume-subsection-title:first-of-type {
-      margin-top: 0;
-    }
+    .entry { margin-bottom: 1.25rem; }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.15rem; }
+    .entry-title { font-family: var(--sans); font-size: 0.98rem; font-weight: 600; color: #16212b; }
+    .entry-date { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+    .entry-org { font-size: 0.87rem; color: var(--muted); font-weight: 500; margin-bottom: 0.3rem; }
+    .entry-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+    .entry-desc a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
-    /* ─── TIMELINE ENTRIES ─── */
-    .entry {
-      margin-bottom: 1.5rem;
-    }
-
-    .entry:last-child {
-      margin-bottom: 0;
-    }
-
-    .entry-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.2rem;
-    }
-
-    .entry-title {
-      font-family: var(--sans);
-      font-size: 0.95rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-
-    .entry-date {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .entry-org {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 500;
-      margin-bottom: 0.35rem;
-    }
-
-    .entry-desc {
-      font-size: 0.87rem;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    .entry-desc a {
-      color: var(--accent-warm);
-      text-decoration: none;
-    }
-
-    .entry-desc a:hover {
-      text-decoration: underline;
-    }
-
-    /* ─── SIDEBAR ─── */
-    .sidebar-block {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .sidebar-block:last-child {
-      margin-bottom: 0;
-    }
-
+    .sidebar-block { background: transparent; border: none; border-top: 1px solid var(--border); border-radius: 0; padding: 1rem 0; margin-bottom: 0; }
+    .sidebar-block:first-child { border-top: none; padding-top: 0; }
     .sidebar-title {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--accent-warm);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border);
+      font-family: var(--sans); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 0.8rem; font-weight: 600;
     }
-
-    /* Languages */
-    .lang-item {
-      margin-bottom: 0.75rem;
-    }
-
-    .lang-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .lang-name {
-      font-family: var(--sans);
-      font-size: 0.875rem;
-      font-weight: 600;
-      margin-bottom: 0.1rem;
-    }
-
-    .lang-level {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    /* Tags */
-    .tag-cloud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
+    .lang-item { margin-bottom: 0.7rem; }
+    .lang-item:last-child { margin-bottom: 0; }
+    .lang-name { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.05rem; color: var(--text); }
+    .lang-level { font-size: 0.8rem; color: var(--muted); }
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.3rem 0.55rem; }
     .tag {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      padding: 0.25rem 0.6rem;
-      border-radius: 4px;
-      font-weight: 500;
+      font-family: var(--sans); font-size: 0.82rem; padding: 0; border-radius: 0; font-weight: 400;
+      background: transparent; color: var(--text);
     }
+    .tag::after { content: "·"; margin-left: 0.55rem; color: #9aa8b3; }
+    .tag:last-child::after { content: ""; margin: 0; }
+    .tag-blue, .tag-cyan, .tag-orange, .tag-dark, .tag-green { background: transparent; color: var(--text); }
+    .hobbies-list { font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
 
-    .tag-blue {
-      background: rgba(37, 99, 235, 0.08);
-      color: #2563eb;
-    }
-
-    .tag-cyan {
-      background: rgba(30, 41, 59, 0.06);
-      color: #475569;
-    }
-
-    .tag-orange {
-      background: rgba(230, 92, 0, 0.12);
-      color: #b34700;
-    }
-
-    .tag-dark {
-      background: rgba(15, 23, 42, 0.08);
-      color: #0f172a;
-    }
-
-    .tag-green {
-      background: rgba(16, 185, 129, 0.08);
-      color: #059669;
-    }
-
-    /* Hobbies */
-    .hobbies-list {
-      font-size: 0.87rem;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-
-    /* ─── PRINT / DOWNLOAD BAR ─── */
     .download-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--surface);
-      border-radius: 10px;
-      padding: 1rem 1.5rem;
-      margin-bottom: 2.5rem;
-      flex-wrap: wrap;
-      gap: 1rem;
+      display: flex; align-items: center; justify-content: space-between;
+      background: transparent; border: 1px solid var(--border); border-radius: 2px;
+      padding: 0.9rem 1rem; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;
     }
+    .download-bar p { font-size: 0.86rem; color: var(--muted); }
+    .download-bar strong { color: var(--text); font-family: var(--sans); }
 
-    .download-bar p {
-      font-size: 0.87rem;
-      color: var(--muted);
+    @media (max-width: 760px) {
+      body { padding: 0.75rem; }
+      nav { padding: 0.9rem 1rem; margin: -0.75rem -0.75rem 1rem -0.75rem; }
+      nav ul { gap: 0.85rem; flex-wrap: wrap; justify-content: flex-end; }
+      .page { padding: 1rem 1rem 1.5rem; }
+      .resume-body { grid-template-columns: 1fr; }
+      .resume-header { flex-direction: column; }
     }
-
-    .download-bar strong {
-      color: var(--text);
-      font-family: var(--sans);
-    }
-
-    /* ─── REVEAL ─── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
-    }
-
-    /* ─── RESPONSIVE ─── */
-    @media (max-width: 680px) {
-      nav {
-        padding: 1rem 1.25rem;
-      }
-
-      .page {
-        padding-left: 1.25rem;
-        padding-right: 1.25rem;
-      }
-
-      .resume-body {
-        grid-template-columns: 1fr;
-      }
-
-      .resume-header {
-        flex-direction: column;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal {
-        transition: none;
-      }
-    }
-
     @media print {
-
-      nav,
-      .download-bar {
-        display: none;
-      }
-
-      .page {
-        padding-top: 1rem;
-      }
-
-      .reveal {
-        opacity: 1;
-        transform: none;
-      }
+      nav, .download-bar { display: none; }
+      .page { padding-top: 1rem; }
+      body { background: white; }
+      a { color: black; text-decoration: none; }
     }
   </style>
 </head>
@@ -478,58 +165,41 @@
 <body>
 
   <nav>
-    <a href="index.html" class="nav-logo"><span class="prefix">0x</span>Natgan</a>
+    <a href="index.html" class="nav-logo">Nathan Fitger</a>
     <ul>
+      <li><span class="open-badge"><span class="dot" aria-hidden="true"></span>Open to work</span></li>
       <li><a href="index.html#about">About</a></li>
       <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="resume.html">Resume</a></li>
       <li><a href="index.html#contact">Contact</a></li>
-      <li>
-        <!-- Update href to point to your PDF file once hosted -->
-        <a href="CV_en_Nathan_Fitger.pdf" download class="btn btn-primary">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          Download PDF
-        </a>
-      </li>
     </ul>
   </nav>
 
   <div class="page">
 
-    <!-- Download nudge bar -->
-    <div class="download-bar reveal">
-      <p><strong>Nathan Fitger</strong> · Resume · Last updated June 2026</p>
-      <a href="CV_en_Nathan_Fitger.pdf" download class="btn btn-primary">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-          <polyline points="7 10 12 15 17 10" />
-          <line x1="12" y1="15" x2="12" y2="3" />
-        </svg>
-        Download PDF
-      </a>
+
+    <div class="download-bar">
+      <p><strong>Nathan Fitger</strong> — Resume (web version). Last updated December 2026.</p>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <a href="CV_Nathan_Fitger_en.pdf" download class="btn btn-primary">CV (English) <img class="flag-icon" src="ressources/royaume-uni.png" alt="English" title="English" /></a>
+        <a href="CV_Nathan_Fitger_fr.pdf" download class="btn btn-ghost">CV (Français) <img class="flag-icon" src="ressources/drapeau.png" alt="Français" title="Français" /></a>
+      </div>
     </div>
 
-    <!-- Header -->
-    <div class="resume-header reveal">
+    <div class="resume-header">
       <div class="resume-header-left">
         <h1>Nathan Fitger</h1>
-        <p class="resume-title">MSc in Artificial Intelligence · Available Nov 2026</p>
+        <p class="open-badge" style="margin-bottom:0.75rem;"><span class="dot" aria-hidden="true"></span>Open to work — available now</p>
+        <p class="resume-title">MSc in Artificial Intelligence · Available now</p>
         <p class="resume-summary">
-          Looking for a research engineer, applied AI role or a PhD position, available from November 2026.
-          Open to opportunities in France and abroad.
-          Experienced in building evaluation pipelines, agentic systems, and
-          research-driven model development. Previous experience as an AI intern and
-          IT infrastructure manager.
+          Junior AI engineer seeking a research engineer, applied AI, or PhD position, available now.
+          Open to opportunities in France and abroad. Experience includes evaluation pipelines, LLM tooling,
+          and research-driven model development.
         </p>
       </div>
       <div class="resume-header-right">
         <div class="contact-item">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
             <polyline points="22,6 12,13 2,6" />
@@ -537,7 +207,7 @@
           <a href="mailto:nath.fitger@gmail.com">nath.fitger@gmail.com</a>
         </div>
         <div class="contact-item">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <path
               d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.4a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.69h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.16a16 16 0 0 0 6.29 6.29l.94-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -545,7 +215,7 @@
           +33 7 81 61 31 02
         </div>
         <div class="contact-item">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
             <circle cx="12" cy="10" r="3" />
@@ -553,7 +223,7 @@
           Paris / Bordeaux
         </div>
         <div class="contact-item">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10" />
             <line x1="2" y1="12" x2="22" y2="12" />
@@ -562,14 +232,14 @@
           Open to opportunities in France &amp; abroad
         </div>
         <div class="contact-item">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
             <path
               d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
           </svg>
           <a href="https://github.com/0xNatgan" target="_blank">0xNatgan</a>
         </div>
         <div class="contact-item">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
             <path
               d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
           </svg>
@@ -585,20 +255,20 @@
       <div>
 
         <!-- Work Experience -->
-        <div class="resume-section reveal">
+        <div class="resume-section">
           <h2 class="resume-section-title">Work Experience</h2>
 
           <div class="entry">
             <div class="entry-header">
               <span class="entry-title">AI Intern</span>
-              <span class="entry-date">Apr 2026 – Oct 2026</span>
+              <span class="entry-date">Apr 2026 – Sep 2026</span>
             </div>
             <div class="entry-org">Beepfake · Inria Startup Studio — Bordeaux</div>
             <p class="entry-desc">
-              Building core infrastructure for an AI media-protection startup.
-              Designed and implemented a benchmark pipeline to evaluate voice, image,
-              and video cloning and protection models. Contributing to the development
-              of new in-house models based on recent research.
+              Engineered benchmark pipelines and deep-learning models on HPC clusters (SLURM/OAR) for media poisoning
+              that prevents deepfake generation while keeping content readable for humans. Processed 100+ GB of
+              multilingual audio across 30+ heterogeneous datasets and evaluated voice, image, and video protection models.
+              <a href="ressources/beepfake_research.png" target="_blank">Schematics (models &amp; pipeline)</a>
             </p>
           </div>
 
@@ -635,7 +305,7 @@
         </div>
 
         <!-- Education -->
-        <div class="resume-section reveal">
+        <div class="resume-section">
           <h2 class="resume-section-title">Education</h2>
 
           <div class="entry">
@@ -665,7 +335,7 @@
         </div>
 
         <!-- Projects -->
-        <div class="resume-section reveal">
+        <div class="resume-section">
           <h2 class="resume-section-title">Projects</h2>
 
           <h3 class="resume-subsection-title">Personal</h3>
@@ -740,7 +410,7 @@
         </div>
 
         <!-- Engagements -->
-        <div class="resume-section reveal">
+        <div class="resume-section">
           <h2 class="resume-section-title">Engagements</h2>
 
           <div class="entry">
@@ -773,7 +443,7 @@
       <!-- SIDEBAR -->
       <div>
 
-        <div class="sidebar-block reveal">
+        <div class="sidebar-block">
           <h3 class="sidebar-title">Languages</h3>
           <div class="lang-item">
             <div class="lang-name">French</div>
@@ -789,7 +459,7 @@
           </div>
         </div>
 
-        <div class="sidebar-block reveal">
+        <div class="sidebar-block">
           <h3 class="sidebar-title">AI / ML</h3>
           <div class="tag-cloud">
             <span class="tag tag-orange">PyTorch</span>
@@ -802,7 +472,7 @@
           </div>
         </div>
 
-        <div class="sidebar-block reveal">
+        <div class="sidebar-block">
           <h3 class="sidebar-title">Technologies</h3>
           <div class="tag-cloud">
             <span class="tag tag-blue">Docker</span>
@@ -817,8 +487,8 @@
           </div>
         </div>
 
-        <div class="sidebar-block reveal">
-          <h3 class="sidebar-title">Languages</h3>
+        <div class="sidebar-block">
+          <h3 class="sidebar-title">Programming</h3>
           <div class="tag-cloud">
             <span class="tag tag-green">Python</span>
             <span class="tag tag-green">Java</span>
@@ -831,7 +501,7 @@
           </div>
         </div>
 
-        <div class="sidebar-block reveal">
+        <div class="sidebar-block">
           <h3 class="sidebar-title">Interests</h3>
           <p class="hobbies-list">Data · Electronics & Robotics (DIY, hacking, tinkering) · Video Games · Windsurf</p>
         </div>
@@ -840,17 +510,7 @@
     </div>
   </div>
 
-  <script>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          observer.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-  </script>
+
 </body>
 
 </html>
